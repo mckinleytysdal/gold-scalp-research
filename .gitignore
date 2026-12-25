@@ -1,6 +1,21 @@
+# environments and caches
 .venv/
 __pycache__/
 *.nbc
 *.nbi
+.pytest_cache/
+.ruff_cache/
+
+# secrets and local databases
+.env
+.env.*
+*.db
+*.sqlite
+
+# market data is downloaded, not redistributed; large grids are regenerated
 data/
 results/*.parquet
+
+# temporary screenshots
+screenshot*.png
+Screenshot*.png
