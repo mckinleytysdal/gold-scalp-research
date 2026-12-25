@@ -19,3 +19,4 @@ jobs:
       - run: uv run --locked ruff check .
       - run: uv run --locked python tests/test_engine.py
       - run: uv run --locked python tests/test_final_tests.py
+      - run: uv run --locked python tests/test_selection.py

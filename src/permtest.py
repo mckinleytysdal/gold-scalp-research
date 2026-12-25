@@ -8,6 +8,7 @@ signs (15 min, 60 min, day) across events, which keeps the release moves, the co
 and the correlation between the three drift signs intact.
 Usage: python src/permtest.py [cost=futures_mgc] [n_perm=2000]
 """
+import json
 import sys
 from pathlib import Path
 
@@ -67,3 +68,7 @@ p = (1 + np.sum(null >= obs)) / (1 + NPERM)
 print(f"cost={cost}: family size {ncombo * 6} cells, observed max t = {obs:.2f}")
 print(f"null max t: median {np.median(null):.2f}, 95% {np.quantile(null, .95):.2f}, 99% {np.quantile(null, .99):.2f}")
 print(f"permutation p-value (family-wise) = {p:.4f}  [{NPERM} permutations]")
+(ROOT / "results" / f"permutation_{cost}.json").write_text(json.dumps({
+    "family_cells": int(ncombo * 6), "permutations": NPERM, "observed_max_t": float(obs),
+    "null_max_t_median": float(np.median(null)), "null_max_t_95": float(np.quantile(null, .95)),
+    "p_family_wise": float(p)}, indent=1))

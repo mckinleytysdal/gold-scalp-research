@@ -1,0 +1,8 @@
+{
+ "family_cells": 1050,
+ "permutations": 2000,
+ "observed_max_t": 4.413536525399202,
+ "null_max_t_median": 2.4750947417309455,
+ "null_max_t_95": 4.045266691758729,
+ "p_family_wise": 0.02048975512243878
+}

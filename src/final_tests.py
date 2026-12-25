@@ -100,7 +100,9 @@ def git(*args):
 def main():
     if "--dev" in sys.argv:
         ws = attach_refs([w for w in event_windows() if w["date"] < "2026-01-01"])
-        print(json.dumps(evaluate(ws)[1]["primary_costs"], indent=1))
+        result = evaluate(ws)[1]
+        (ROOT / "results" / "dev_summary.json").write_text(json.dumps(result, indent=1))
+        print(json.dumps(result["primary_costs"], indent=1))
         return
     run = "--run" in sys.argv
     if not run and "--check" not in sys.argv:

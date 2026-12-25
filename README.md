@@ -1,12 +1,14 @@
 # Gold after US CPI and jobs reports: a pre-registered trading test
 
 A tick-level study of whether gold's first move after major US economic releases
-can be traded once realistic costs are paid. **It cannot: the best rule from the
-search failed its final test.**
+can be traded once realistic costs are paid. **It cannot: the rule chosen from
+the search failed its final test.**
 
 **Stack:** Python 3.12, NumPy, Numba, pandas, SciPy, PyArrow, uv, Ruff, GitHub Actions
 
 ## Result
+
+![Every trade: profitable where the rule was picked, unprofitable on 2015-2021](report/img/verdict.png)
 
 The rule trades in the direction of the first 3 seconds after a release, but only
 when that direction agrees with the earlier trend, and exits after 60 seconds.
@@ -25,6 +27,12 @@ The strong development figure came from picking one rule out of a search that
 included 206,500 distinct parameter sets on the release events alone. This is what
 selection bias looks like: a t-statistic of 3.7 that reverses on new data.
 
+![Distribution of t-statistics across 144,228 parameter sets, with the chosen rule in the far right tail](report/img/search.png)
+
+The full write-up is in the [research report (PDF)](report/gold_release_report.pdf).
+
+![Mean profit under six cost models in both periods](report/img/costs.png)
+
 ## Engineering highlights
 
 - **Final tests locked in advance.** The rule, costs and pass line were committed
@@ -32,6 +40,8 @@ selection bias looks like: a t-statistic of 3.7 that reverses on new data.
   refuses uncommitted code, incomplete data and a second run.
 - **Event-driven tick backtester.** Every order pays latency, spread, slippage and
   commission, and fills at the first quote after it arrives.
+- **Checks on luck.** A narrow permutation test passed the rule (p = 0.02). The deflated
+  Sharpe ratio, which accounts for a wider search, did not.
 - **Independent check.** A second implementation that does not use the backtester
   reproduces all 65 trades in the table exactly.
 - **Data problems stop the run.** The coverage check found that 89 of 168 releases
@@ -61,6 +71,7 @@ uv sync --locked
 uv run ruff check .
 uv run python tests/test_engine.py
 uv run python tests/test_final_tests.py
+uv run python tests/test_selection.py
 ```
 
 These need no market data. Tick data is not included in this repository. The
@@ -75,6 +86,14 @@ uv run python src/final_tests.py --dev
 `--check` reports coverage without computing P&L. `--dev` reproduces the
 2022-2025 row. Saved final results are in `results/final_tests.json`.
 
+To rebuild the charts and the PDF from saved results (needs Edge or Chrome). The
+burst chart is skipped if its large data file is absent:
+
+```
+uv run python src/charts.py
+uv run python src/make_report.py
+```
+
 ## How to read this repo
 
 1. [docs/PREREGISTRATION.md](docs/PREREGISTRATION.md): the exact question, rule and pass line
@@ -82,7 +101,7 @@ uv run python src/final_tests.py --dev
 3. [src/rules.py](src/rules.py): the entry rules that were searched
 4. [src/final_tests.py](src/final_tests.py): the guarded final test
 
-Notes on the wider search and what else failed are in
+[STUDY.md](STUDY.md) walks through the code and the statistics. Notes on the wider search and what else failed are in
 [report/sections_search.md](report/sections_search.md).
 
 ## Limits

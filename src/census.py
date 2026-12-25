@@ -1,7 +1,10 @@
 """Collect, for every grid run, the share of parameter combos with positive mean P&L in
 2022-2023 and in 2024-2025, and the mechanical walk-forward OOS result.
-Writes results/census.json and results/census.csv."""
+Writes results/census.json and results/census.csv.
+
+Usage: python src/census.py [--events]   (--events: major-release grids only)"""
 import json
+import sys
 from pathlib import Path
 
 import numpy as np
@@ -19,6 +22,8 @@ NAMES = {"ATL": "ATL late entry (post-blackout) + trend filter", "A": "A impulse
 rows, chart = [], []
 for f in sorted(RES.glob("grid_*.parquet")):
     parts = f.stem.split("_")[1:]
+    if "--events" in sys.argv and ("sessions" in parts or "anchors" in parts):
+        continue
     rule = parts[0]
     cost = "_".join(p for p in parts[1:] if p not in ("anchors", "sessions"))
     src = "sessions" if "sessions" in parts else ("all 08:30/10:00 anchors" if "anchors" in parts else "major releases")
