@@ -13,7 +13,7 @@ file is the timestamp. Any later change must be listed under "Amendments".
   `src/candidate.py` always saves one when it runs. However, the protocol notes
   in `report/sections_method.md` say each period is "evaluated once", which could
   describe a plan or a past run. The files alone cannot prove that nobody looked.
-- When this was written, tick data was missing for 86 of the 168 releases in
+- When this was written, tick data was missing for 89 of the 168 releases in
   2015-2021, so the older test could not have been run in full.
 
 ## The rule (no free parameters)
@@ -58,4 +58,5 @@ file is the timestamp. Any later change must be listed under "Amendments".
 
 ## Amendments
 
-None.
+- 2026-12-25, before any final test ran: corrected the count of releases with
+  missing data from 86 to 89 (87 without Good Fridays). No rule or decision changed.
