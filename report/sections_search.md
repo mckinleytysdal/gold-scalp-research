@@ -1,5 +1,8 @@
 ## 5. What was searched, and what failed
 
+> Written before the final test. The rule that came out of this search later failed on 2015-2021 data, so read any
+> "edge" mentioned below as a development result only. See the [README](../README.md).
+
 Everything below is **after costs**, P&L in USD per ounce, development data 2022-2025 unless stated.
 
 ### 5.1 Release-minute rules on CPI, NFP, FOMC, PCE, GDP (185 releases)

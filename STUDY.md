@@ -1,18 +1,17 @@
 # Study guide
 
-What to understand before you talk about this project. Work through it with the code
-open. The self-test at the end has short answers.
+The statistics and the code behind this project, explained step by step. Work through it
+with the code open. The self-test at the end has short answers.
 
-## The story in 30 seconds
+## The project in short
 
-"I tested whether gold's first move after US inflation and jobs reports can be traded.
+I tested whether gold's first move after US inflation and jobs reports can be traded.
 After searching about 206,500 parameter sets I had a rule that made $3.51 an ounce on
 20 trades, with a t-statistic of 3.7. Before trusting it, I locked the rule and the pass
 line in a commit and tested it once on 2015-2021. It lost $1.64 an ounce on 42 trades.
-The result was a clean failure, and the process caught it."
+The result was a clean failure, and the process caught it.
 
-If asked who wrote the code: it was written with AI assistance. Say so, then show that
-you can explain it.
+The code was written with AI assistance (Claude).
 
 ## The core ideas
 
@@ -98,11 +97,11 @@ Read the files in this order.
 - Rebuilds the rule without `engine.py`. If both versions agree on every trade, a coding
   slip in one of them is unlikely. An idea that is wrong in both would not be caught.
 
-## Questions to expect
+## Common questions
 
-**Why does a losing strategy belong on your resume?**
-It shows I can tell a real result from a lucky one. The test was fixed in advance and I
-published what it said.
+**Why publish a losing strategy?**
+The test was fixed in advance, so its result is reported whatever it says. Hiding failures
+is how lucky results come to look real.
 
 **Why is testing on older data valid?**
 The rule was picked without it, so it is still unseen data. The weakness is that markets
@@ -125,7 +124,7 @@ $0.94 an ounce, and $0.70 of costs would leave about $0.24.
 Less than it looks. The 2, 5 and 10 second versions traded the same 20 releases plus at most
 one more, so they shared the same luck.
 
-**How do you know the backtester is right?**
+**How is the backtester checked?**
 Unit tests on artificial prices with known answers, plus a second implementation that matches
 all 65 trades. Neither proves that the cost assumptions match a real broker.
 
@@ -133,7 +132,7 @@ all 65 trades. Neither proves that the cost assumptions match a real broker.
 Futures costs are modelled, not measured, and the prices come from a spot feed. Also, older
 notes do not make clear whether anyone had already looked at the final test periods.
 
-**What would you do differently?**
+**What should be done differently next time?**
 Lock the final test before starting the search, count every rule tried from the beginning,
 and check data coverage first. Half the final test data was missing and the older code would
 have skipped it silently.
