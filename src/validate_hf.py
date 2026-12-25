@@ -1,6 +1,5 @@
 """Check the Hugging Face mirror against hours we downloaded ourselves from Dukascopy."""
 import datetime as dt
-from pathlib import Path
 
 import numpy as np
 

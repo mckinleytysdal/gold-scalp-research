@@ -7,7 +7,6 @@ The mirror is validated against our own Dukascopy downloads in src/validate_hf.p
 """
 import sys
 import time
-import datetime as dt
 from pathlib import Path
 
 import numpy as np

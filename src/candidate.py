@@ -53,7 +53,6 @@ def presample_windows(rebuild=False):
     """CPI/NFP 2015-2021 (never used in development). Built from Dukascopy hours
     (2015-01..2021-05) and the HF mirror (2021-06..2021-12)."""
     import pickle
-    import datetime as dt
     from windows import cut, CACHE
     from sec_grid import build
     f = CACHE / "presample.pkl"

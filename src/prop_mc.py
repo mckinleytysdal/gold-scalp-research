@@ -11,7 +11,6 @@ The defaults mirror a $50K futures evaluation; they are placeholders: check the 
 current terms. Rule-compliance notes are in the report.
 """
 import sys
-from pathlib import Path
 
 import numpy as np
 import pandas as pd
