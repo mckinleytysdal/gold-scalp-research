@@ -20,7 +20,7 @@ assert verdict(summarise((z + 1.0)[:10])) == "inconclusive"
 assert summarise([])["n"] == 0
 
 old, new = load_events("2015-2021"), load_events("2026")
-assert len(old) == 168 - 4 and len(new) == 22 - 1, (len(old), len(new))
+assert len(old) == 168 - 5 and len(new) == 22 - 1, (len(old), len(new))
 for ev in (old, new):
     ny = ev.utc.dt.tz_localize("UTC").dt.tz_convert("America/New_York")
     assert (ny.dt.strftime("%H:%M") == "08:30").all()

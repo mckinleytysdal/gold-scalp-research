@@ -25,6 +25,7 @@ from windows import cut, event_windows
 
 OUT = ROOT / "results" / "final_tests.json"
 GOOD_FRIDAYS = {"2015-04-03", "2017-04-14", "2020-04-10", "2021-04-02", "2026-04-03"}
+NO_SOURCE_DATA = {"2020-08-12"}  # source returns an empty file for the release hour; see Amendments
 PRIMARY_COST = "futures_mgc"
 MIN_TRADES = 20
 ALPHA = 0.05
@@ -36,7 +37,7 @@ def load_events(period):
     ev = ev[ev.kind.isin(["CPI", "NFP"])]
     lo, hi = ("2015-01-01", "2022-01-01") if period == "2015-2021" else ("2026-01-01", "2026-12-01")
     ev = ev[(ev.utc >= lo) & (ev.utc < hi)]
-    ev = ev[~ev.utc.dt.strftime("%Y-%m-%d").isin(GOOD_FRIDAYS)]
+    ev = ev[~ev.utc.dt.strftime("%Y-%m-%d").isin(GOOD_FRIDAYS | NO_SOURCE_DATA)]
     return ev.groupby("utc", as_index=False).agg(label=("kind", lambda s: "+".join(sorted(set(s)))))
 
 

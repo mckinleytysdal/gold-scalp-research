@@ -60,3 +60,7 @@ file is the timestamp. Any later change must be listed under "Amendments".
 
 - 2026-12-25, before any final test ran: corrected the count of releases with
   missing data from 86 to 89 (87 without Good Fridays). No rule or decision changed.
+- 2026-12-25, before any final test ran: excluded the CPI release of 2020-08-12.
+  Dukascopy returned an empty file or an error for its release hour on every
+  attempt, so the rule cannot be evaluated on it. The owner approved the
+  exclusion before any P&L was computed. The primary test covers 163 releases.
